@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Cleaners | Garland, TX</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0284c7;
+            --secondary: #0ea5e9;
+            --accent: #10b981;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --star: #fbbf24;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: white; color: var(--dark); line-height: 1.6; }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 8%; background: white; border-bottom: 1px solid #e2e8f0;
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-weight: 700; font-size: 1.5rem; color: var(--primary); letter-spacing: -1px; }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 20px; font-size: 0.9rem; font-weight: 500; }
+        .phone-link { color: var(--primary) !important; font-weight: 700 !important; }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 8%; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .hero-text { max-width: 600px; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; color: var(--dark); }
+        .hero-text p { font-size: 1.2rem; color: #64748b; margin-bottom: 30px; }
+
+        /* Rating Badge */
+        .rating-badge {
+            display: inline-flex; align-items: center; background: white;
+            padding: 8px 16px; border-radius: 50px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 20px; font-weight: 600;
+        }
+        .stars { color: var(--star); margin-right: 8px; font-size: 1.2rem; }
+
+        /* Booking Form */
+        .booking-card {
+            background: white; padding: 40px; border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); width: 100%; max-width: 450px;
+        }
+        .booking-card h3 { margin-bottom: 20px; font-size: 1.5rem; }
+        input, select, textarea {
+            width: 100%; padding: 12px; margin-bottom: 15px;
+            border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit;
+        }
+        .btn-book {
+            background: var(--primary); color: white; border: none;
+            padding: 15px; width: 100%; border-radius: 6px; font-weight: 700;
+            cursor: pointer; transition: 0.3s;
+        }
+        .btn-book:hover { background: var(--secondary); }
+
+        /* Content Sections */
+        .section { padding: 80px 8%; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+
+        /* Hours List */
+        .hours-list { list-style: none; margin-top: 20px; }
+        .hours-list li { 
+            display: flex; justify-content: space-between; padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .today { color: var(--accent); font-weight: 700; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 60px 8%; text-align: center; }
+        .map-container { margin-top: 40px; height: 300px; border-radius: 12px; overflow: hidden; }
+
+        @media (max-width: 968px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            .booking-card { margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CLEANERS<span>PRO</span></div>
+        <div class="nav-links">
+            <a href="#hours">Hours</a>
+            <a href="#location">Location</a>
+            <a href="tel:9725301044" class="phone-link">(972) 530-1044</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <div class="rating-badge">
+                <span class="stars">★★★★★</span> 4.2 Rating
+            </div>
+            <h1>Your Clothes, Reimagined.</h1>
+            <p>Garland’s premier eco-friendly cleaner service. Professional care for your most delicate garments at 3046 Lavon Dr.</p>
+            <div class="features">
+                <span>✓ Dry Cleaning</span> &nbsp; <span>✓ Alterations</span> &nbsp; <span>✓ Fluff & Fold</span>
+            </div>
+        </div>
+
+        <div class="booking-card" id="book">
+            <h3>Schedule a Service</h3>
+            <form id="bookingForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <select required>
+                    <option value="">Select Service</option>
+                    <option>Dry Cleaning</option>
+                    <option>Laundry (Wash & Fold)</option>
+                    <option>Alterations</option>
+                    <option>Household Items (Comforters)</option>
+                </select>
+                <input type="date" required>
+                <textarea placeholder="Special instructions (Stains, delicate fabric...)" rows="3"></textarea>
+                <button type="submit" class="btn-book">Confirm Request</button>
+            </form>
+            <div id="msg" style="display:none; color: var(--accent); margin-top: 15px; font-weight: 600;">
+                Request sent! We will call you to confirm.
+            </div>
+        </div>
+    </header>
+
+    <section class="section grid">
+        <div id="hours">
+            <h2>Business Hours</h2>
+            <p>Conveniently open early for your morning commute.</p>
+            <ul class="hours-list">
+                <li><span>Monday</span> <span>7:00 AM – 7:00 PM</span></li>
+                <li><span>Tuesday</span> <span>7:00 AM – 7:00 PM</span></li>
+                <li><span>Wednesday</span> <span>7:00 AM – 7:00 PM</span></li>
+                <li><span>Thursday</span> <span>7:00 AM – 7:00 PM</span></li>
+                <li><span>Friday</span> <span>7:00 AM – 7:00 PM</span></li>
+                <li><span>Saturday</span> <span>8:00 AM – 5:00 PM</span></li>
+                <li style="color: #ef4444;"><span>Sunday</span> <span>Closed</span></li>
+            </ul>
+        </div>
+
+        <div id="location">
+            <h2>Visit Our Store</h2>
+            <p>Located in the shopping plaza on Lavon Dr.</p>
+            <p><strong>3046 Lavon Dr #105, Garland, TX 75040</strong></p>
+            
+            <div class="map-container">
+                <!-- Embedded Google Map for the specific Garland Address -->
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    frameborder="0" 
+                    style="border:0" 
+                    src="https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY_HERE&q=3046+Lavon+Dr+105,Garland,TX+75040" 
+                    allowfullscreen>
+                    <img src="https://via.placeholder.com/600x300?text=Map+View+of+Lavon+Dr" alt="Map" style="width:100%">
+                </iframe>
+                <!-- Note: In a real site, you'd use a Google Maps API key or a simple embed link -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Garland Premium Cleaners. Professional Care. Local Service.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #94a3b8;">3046 Lavon Dr #105, Garland, TX 75040 | (972) 530-1044</p>
+    </footer>
+
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('msg').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
